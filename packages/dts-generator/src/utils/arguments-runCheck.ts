@@ -13,10 +13,6 @@ export const args = (() => {
     help: "Set when the console output should be verbose.",
     action: "store_true",
   });
-  parser.add_argument("--checkDtslint", {
-    help: "Set when the dtslint check should be executed.",
-    action: "store_true",
-  });
 
   const args = parser.parse_args();
   return args;

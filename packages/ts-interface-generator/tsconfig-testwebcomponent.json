@@ -11,7 +11,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["openui5"]
+    "types": ["@openui5/types"]
   },
   "include": ["./src/test/samples/sampleWebComponent/**/*"]
 }

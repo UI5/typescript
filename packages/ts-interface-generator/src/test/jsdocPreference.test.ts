@@ -23,7 +23,7 @@ const standardTsConfig: ts.CompilerOptions = {
   esModuleInterop: true,
   skipLibCheck: true,
   forceConsistentCasingInFileNames: true,
-  types: ["openui5"],
+  types: ["@openui5/types"],
 };
 
 function generateForTestCase(testCaseDir: string): Promise<string> {
@@ -125,15 +125,33 @@ describe("CLI end-to-end (issue #542)", () => {
   );
   const genFile = path.join(testCaseDir, "MyControl.gen.d.ts");
 
+  const isGenFile = (name: string) => name.endsWith(".gen.d.ts");
+  // snapshot of the original *.gen.d.ts files, restored after each test
+  // (only these are touched, so uncommitted edits to other files survive)
+  const originalGenFiles = new Map<string, string>();
+
   beforeAll(() => {
     if (!fs.existsSync(cliEntryPoint)) {
       execSync("npx tsc", { cwd: path.resolve(__dirname, "../..") });
     }
+    for (const name of fs.readdirSync(testCaseDir).filter(isGenFile)) {
+      originalGenFiles.set(
+        name,
+        fs.readFileSync(path.join(testCaseDir, name), "utf-8"),
+      );
+    }
   });
 
   afterEach(() => {
-    // Restore original gen files
-    execSync("git checkout -- .", { cwd: testCaseDir });
+    // remove gen files which did not exist before, restore the original ones
+    for (const name of fs.readdirSync(testCaseDir).filter(isGenFile)) {
+      if (!originalGenFiles.has(name)) {
+        fs.unlinkSync(path.join(testCaseDir, name));
+      }
+    }
+    for (const [name, content] of originalGenFiles) {
+      fs.writeFileSync(path.join(testCaseDir, name), content);
+    }
   });
 
   test("--jsdoc minimal produces output without boilerplate JSDoc", () => {
