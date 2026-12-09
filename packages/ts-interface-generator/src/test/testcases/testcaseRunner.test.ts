@@ -16,7 +16,7 @@ const standardTsConfig: ts.CompilerOptions = {
   esModuleInterop: true,
   skipLibCheck: true,
   forceConsistentCasingInFileNames: true,
-  types: ["openui5"],
+  types: ["@openui5/types"],
 };
 
 describe("Single Testcases", () => {

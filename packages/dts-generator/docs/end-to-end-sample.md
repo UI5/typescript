@@ -107,7 +107,7 @@ After running it, in the directory `./temp/dependency-apijson` there should be t
 By default, the generation of the type definitions includes a test compilation using the TypeScript compiler. For this, also the `*.d.ts` files for the library dependencies need to be available because your library normally depends on those base classes. So add also them as dev dependencies:
 
 ```sh
-npm install --save-dev @types/openui5
+npm install --save-dev @openui5/types
 ```
 
 > Make sure that the UI5 types (at least roughly) match the version of UI5 to which your library is compatible.
@@ -119,7 +119,7 @@ The OpenUI5 types should be sufficient in most cases, as they contain all the fr
 Finally invoke the dts-generator, passing the api.json file for which the types need to be generated, as well as the package of the original UI5 types (and other type definitions on which your API depends):
 
 ```sh
-npx ui5-dts-generator dist/test-resources/com/myorg/mylib/designtime/api.json --targetFile dist/types.d.ts --dependenciesTypePackagesForCheck @types/openui5 --dependenciesApiPath ./temp/dependency-apijson
+npx ui5-dts-generator dist/test-resources/com/myorg/mylib/designtime/api.json --targetFile dist/types.d.ts --dependenciesTypePackagesForCheck @openui5/types --dependenciesApiPath ./temp/dependency-apijson
 ```
 
 > NOTE: As mentioned above, the `dependenciesTypePackagesForCheck` are only needed for the included compile test of the generated type definitions. This check can be skipped (and then the original UI5 type package can be omitted) by using the `skipCheckCompile` flag:
@@ -203,7 +203,7 @@ Even though the library and its generated sample page (`test/Example.html` and `
    ```json
    {
      "compilerOptions": {
-       "types": ["@types/openui5", "../dist/types.d.ts"],
+       "types": ["@openui5/types", "../dist/types.d.ts"],
        "lib": ["ES2022", "DOM"],
        "noEmit": true,
        "skipLibCheck": true,
@@ -228,7 +228,7 @@ For a library that is continued to be developed, you can now add e.g. scripts li
 ```json
 "build:jsdoc": "ui5 build jsdoc",
 "build:download-apijson": "ui5-download-apijson sap.ui.core 1.123.0 --targetDir ./temp/dependency-apijson",
-"build:types": "ui5-dts-generator dist/test-resources/com/myorg/mylib/designtime/api.json --targetFile dist/types.d.ts --dependenciesTypePackagesForCheck @types/openui5 --dependenciesApiPath ./temp/dependency-apijson"
+"build:types": "ui5-dts-generator dist/test-resources/com/myorg/mylib/designtime/api.json --targetFile dist/types.d.ts --dependenciesTypePackagesForCheck @openui5/types --dependenciesApiPath ./temp/dependency-apijson"
 ```
 
 You might also want to copy the `package.json` file to the dist folder during the build and add `"types": "types.d.ts"` to its settings and experiment with the consumption of the package, which then comes with types included. Or you might publish the type definitions independently, like the UI5 team does.

@@ -27,14 +27,6 @@ export interface CheckCompileConfig {
 }
 
 // @public
-export function checkDtslint(dtsFileOrDir: string, options?: CheckDtslintConfig): void;
-
-// @public
-export interface CheckDtslintConfig {
-    librariesToTest?: string[];
-}
-
-// @public
 export interface Directives {
     badInterfaces: string[];
     badMethods: string[];

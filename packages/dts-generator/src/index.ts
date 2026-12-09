@@ -13,10 +13,6 @@ export {
   ModuleKind,
   ModuleResolutionKind,
 } from "./checkCompile/check-compile.js";
-export {
-  default as checkDtslint,
-  CheckDtslintConfig,
-} from "./checkDtslint/check-dtslint.js";
 export { ApiJSON } from "./types/api-json.js";
 export {
   generateFromObjects,

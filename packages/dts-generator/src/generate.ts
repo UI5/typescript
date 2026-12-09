@@ -5,7 +5,7 @@ import ts from "typescript";
 import { generateFromObjects, Directives } from "./generate-from-objects.js";
 import { default as checkCompile } from "./checkCompile/check-compile.js";
 import { writeFileSafe, loadJSON } from "./utils/file-utils.js";
-import { discoverTypes } from "./utils/discover-types.js";
+import { getTypeOptionsForCheck } from "./utils/discover-types.js";
 
 const loadedCache = new Map();
 
@@ -99,8 +99,8 @@ export type GenerateConfig = {
   dependencyDTSFilesForCheck: string[];
 
   /**
-   * @deprecated Since 4.0.3. Declared `@types/*` dependencies are now auto-discovered
-   * from the nearest package.json. This option is still accepted for backward
+   * @deprecated Since 4.0.3. Declared `@types/*`, `@openui5/types` and `@sapui5/types`
+   * dependencies are now auto-discovered from the nearest package.json. This option is still accepted for backward
    * compatibility and merges additively with the discovered types.
    */
   dependenciesTypePackagesForCheck?: string[];
@@ -165,7 +165,6 @@ export async function generate({
     );
 
     // set up the tsconfig for the test compile
-    const discovered = discoverTypes();
     const tsOptions: ts.BuildOptions = {
       noEmit: true,
       noImplicitAny: true,
@@ -174,13 +173,7 @@ export async function generate({
       module: ts.ModuleKind.ESNext,
       moduleResolution: ts.ModuleResolutionKind.Bundler,
       lib: ["lib.es2015.d.ts", "lib.dom.d.ts"],
-      ...(discovered.typeRoots.length > 0 && {
-        typeRoots: discovered.typeRoots,
-        types: [
-          ...discovered.types,
-          ...(dependenciesTypePackagesForCheck || []),
-        ],
-      }),
+      ...getTypeOptionsForCheck(dependenciesTypePackagesForCheck),
     };
 
     const success = checkCompile({

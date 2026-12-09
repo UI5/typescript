@@ -19,9 +19,9 @@ export const args = (() => {
   });
   parser.add_argument("--dependenciesTypePackagesForCheck", {
     help:
-      "[DEPRECATED: @types packages are now auto-discovered from the nearest package.json] " +
-      "Comma-separated list of additional @types package names to include in the TS compilation check." +
-      " Typically no longer needed — declared @types/* dependencies are discovered automatically.",
+      "[DEPRECATED: type packages are now auto-discovered from the nearest package.json] " +
+      "Comma-separated list of additional type package names to include in the TS compilation check." +
+      " Typically no longer needed — declared @types/*, @openui5/types and @sapui5/types dependencies are discovered automatically.",
   });
   parser.add_argument("--directivesPath", {
     help: "Directory where the .dtsgenrc files for the libraries (current and dependencies) are located.",

@@ -22,8 +22,6 @@
     "types"
   ],
   "dependencies": {
-    "@definitelytyped/dtslint": "latest",
-    "@definitelytyped/eslint-plugin": "latest",
     "@ui5/logger": "4.0.2",
     "argparse": "3.0.2",
     "es-main": "1.4.0",
@@ -32,7 +30,6 @@
     "lodash.combinations": "18.11.1",
     "node-fetch": "3.3.2",
     "prettier": "3.8.3",
-    "resolve": "1.22.12",
     "sanitize-html": "2.18.0",
     "semver": "7.8.5",
     "strip-json-comments": "5.0.3",
@@ -50,7 +47,7 @@
   },
   "scripts": {
     "clean": "del-cli -f dist",
-    "copy-files": "copyfiles -V -u 1 \"src/**/*.json\" \"src/**/core-preamble.d.ts\" \"src/**/typed-json-model.d.ts\" \"src/**/dtslintConfig/.npm___ignore\" \"src/**/dtslintConfig/openui5-tests.ts\" \"src/**/dtslintConfig/.eslintrc.json\" \"src/**/dtslintConfig/forDefinitelyTypedDir/.eslintrc.cjs\" \"src/**/api-json.d.ts\" dist/",
+    "copy-files": "copyfiles -V -u 1 \"src/**/*.json\" \"src/**/core-preamble.d.ts\" \"src/**/typed-json-model.d.ts\" \"src/**/api-json.d.ts\" dist/",
     "prebuild": "npm-run-all clean copy-files",
     "build": "tsc",
     "postbuild": "npm-run-all build-api-types clean-implementation-types",
@@ -58,6 +55,7 @@
     "clean-implementation-types": "del-cli -f \"dist/**/*.d.ts.map\" \"dist/**/*.d.ts\" \"!dist/**/index.d.ts\" \"!dist/**/core-preamble.d.ts\" \"!dist/**/typed-json-model.d.ts\"",
     "ci": "npm-run-all test:*",
     "test:apis": "tsc -p tsconfig-test-apis.json",
+    "test:unit": "node --test \"test/**/*.test.mjs\"",
     "prewatch": "npm-run-all clean copy-files",
     "watch": "tsc -w"
   },

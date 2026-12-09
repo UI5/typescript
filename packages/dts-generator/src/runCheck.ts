@@ -8,12 +8,11 @@ const readdir = fsp.readdir;
 
 import {
   checkCompile,
-  checkDtslint as checkDtslintApi,
   ScriptTarget,
   ModuleKind,
   ModuleResolutionKind,
 } from "./index.js";
-import { discoverTypes } from "./utils/discover-types.js";
+import { getTypeOptionsForCheck } from "./utils/discover-types.js";
 
 async function findFiles(dir: string, extension: string) {
   if (dir == null) {
@@ -32,24 +31,21 @@ async function findFiles(dir: string, extension: string) {
     .map((file) => path.join(dir, file));
 }
 
-// CLI support for checking types (both, checkCompile and checkDtslint, if requested)
+// CLI support for checking types with checkCompile
 async function main() {
   const start = Date.now();
   const { args } = await import("./utils/arguments-runCheck.js");
 
-  const { dtsDir, checkDtslint, verbose } = args;
+  const { dtsDir, verbose } = args;
 
   setLogLevel(verbose ? "verbose" : "info");
 
   log.info(`Run a check on TypeScript definitions`);
   log.info(`  d.ts dir: ${dtsDir}`);
   log.info(`  verbose: ${verbose}`);
-  log.info(`  checkDtslint: ${checkDtslint}`);
   log.info(``);
 
   const dtsFiles = await findFiles(dtsDir, "d.ts");
-
-  const { typeRoots, types } = discoverTypes();
 
   log.verbose(`Running a compile check for ${dtsFiles}`);
   const success = checkCompile({
@@ -61,17 +57,12 @@ async function main() {
       target: ScriptTarget.ES2015,
       module: ModuleKind.ESNext,
       moduleResolution: ModuleResolutionKind.Bundler,
-      ...(typeRoots.length > 0 && { typeRoots, types }),
+      ...getTypeOptionsForCheck(),
     },
   });
 
   if (!success) {
     throw new Error("TypeScript compilation failed, check log for errors");
-  }
-
-  if (checkDtslint) {
-    log.verbose(`Running a dtslint check for ${dtsFiles}`);
-    checkDtslintApi(dtsDir);
   }
 
   const end = Date.now();
