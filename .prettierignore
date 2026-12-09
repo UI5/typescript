@@ -1,7 +1,6 @@
 demos/
 packages/dts-generator/api-report/
 packages/dts-generator/dist/
-packages/dts-generator/src/checkDtslint/dtslintConfig/openui5-tests.ts
 packages/dts-generator/src/resources/core-preamble.d.ts
 packages/dts-generator/temp/
 packages/ts-interface-generator/dist/

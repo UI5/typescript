@@ -46,7 +46,6 @@
       "description": "Never update: these versions are intentionally coupled to the UI5 version under test",
       "matchPackageNames": [
         "@openui5/*",
-        "@types/openui5",
         "@types/jquery",
         "@types/qunit",
         "node"

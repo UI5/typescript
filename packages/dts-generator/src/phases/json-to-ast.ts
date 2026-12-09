@@ -1057,11 +1057,6 @@ class GlobalsVisitor extends ASTVisitor {
           return localName;
         }
       }
-      /*
-    } else {
-      // not a module and globals mode active:
-      // in this case, we don't run dtslint yet, so we keep the fully qualified names
-    */
     }
     return super._visitTypeName(type);
   }

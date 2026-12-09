@@ -11,12 +11,7 @@ For the original UI5 framework libraries, the resulting type definitions are pub
 
 The generator can produce both, the standard "ES modules" version of the type definitions as well as the legacy "globals" version of the types, which is released as `ts-types` but will be discontinued for UI5 2.x.
 
-In addition to the generation, this package also provides means to _check_ the generated `*.d.ts` files in two ways:
-
-1. by compiling them with the TypeScript compiler and
-2. by running a `dtslint` check.
-
-   The latter is only done because it is required for publishing the resulting type definitions at [DefinitelyTyped](http://definitelytyped.org/). The UI5 team only applies this check to the OpenUI5 libraries which are actually published there, not for the other libraries in SAPUI5. A working `dtslint` check is notoriously difficult to maintain due to changing requirements and a missing API (only CLI), hence it is only recommended when a release via DefinitelyTyped is required.
+In addition to the generation, this package also provides means to _check_ the generated `*.d.ts` files by compiling them with the TypeScript compiler.
 
 Details about the implementation of this package can be found in [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
@@ -51,10 +46,9 @@ The api.json download utility API is:
 
 - `downloadApiJson`: download api.json files for OpenUI5 libraries on which your library depends. Usually this is at least `sap.ui.core`, which contains all the base classes like `sap.ui.core.Control`.
 
-The check APIs are:
+The check API is:
 
 - `checkCompile`: test d.ts files by running a TypeScript compilation
-- `checkDtslint`: run the dtslint tool provided by DefinitelyTyped
 
 Please see the [TypeScript API](./types/api.d.ts) for a detailed documentation and the respective arguments.
 
@@ -82,7 +76,7 @@ With:
                         other UI5 libraries for which types are being generated in the same build run. Only needed for the check.
   --dependenciesTypePackagesForCheck
                         The names of type packages on which the currently to-be-built library depends. Typically used for other UI5 libraries being
-                        developed separately. E.g. for @types/openui5 when the current build is for a library developed outside the UI5 teams. Only needed
+                        developed separately. E.g. for @openui5/types when the current build is for a library developed outside the UI5 teams. Only needed
                         for the check.
   --directivesPath PATH
                         Directory where the .dtsgenrc files for the libraries (current and dependencies) are located.
@@ -118,7 +112,7 @@ The file `runCheck.js` is used for triggering a check of the generated `*.d.ts` 
 
 ```
 Usage:
-node <path-to-file>/runCheck.js <dtsDir> [-h, --help] [--verbose] [--checkDtslint]
+node <path-to-file>/runCheck.js <dtsDir> [-h, --help] [--verbose]
 
 With:
 <dtsDir>          File path+name of the api.json file for the library for which the d.ts file should be generated.
@@ -126,7 +120,6 @@ With:
 <options>:
   -h, --help      show this help message and exit
   --verbose       Set when the console output should be verbose.
-  --checkDtslint  Set when the test compilation should be skipped.
 ```
 
 ### API Usage Example `generateFromObjects`<a id='generatefromobjects-example'></a>

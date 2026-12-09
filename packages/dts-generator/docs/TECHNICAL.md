@@ -12,7 +12,7 @@ In detail, it does:
 - load api.json files (result is cached)
 - call the `generateFromObjects(...)` API, which does the actual generation, with the api.json, directives and the dependencies' api.json files
 - save the \*.d.ts file
-- optionally, run `checkCompile(...)` using the TypeScript compiler to check for issues (note that `checkDtslint(...)` is _not_ run by this API).
+- optionally, run `checkCompile(...)` using the TypeScript compiler to check for issues.
 
 ### `generateFromObjects(...)`
 
@@ -29,11 +29,6 @@ In contrast to the `generate(...)` API, this API does not require lists of files
 
 Run the TypeScript compiler on the given \*.d.ts files, analyze the errors, ignore certain known errors listed in the built-in ignore list, and output hints, so developers working on the respective UI5 libraries can understand the issues easier.
 Note: the caller has to ensure that the type definitions on which the UI5 types depend (jQuery, qUnit, etc.) are available.
-
-### `checkDtslint(...)`
-
-Run the dtslint tool on the given \*.d.ts files/directory.
-Note: the caller has to ensure that the type definitions on whih the UI5 types depend (jQuery, qUnit, etc.) ar available.
 
 ## Implementation: the @ui5/dts-generator Phases<a id='implementation'></a>
 

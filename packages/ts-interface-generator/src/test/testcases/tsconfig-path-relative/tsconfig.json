@@ -7,7 +7,7 @@
         "esModuleInterop": true,
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
-        "types": ["openui5"],
+        "types": ["@openui5/types"],
         "noEmit": true,
         "paths": {
             "my/*": ["${configDir}/*"]

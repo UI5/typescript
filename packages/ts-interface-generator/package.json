@@ -40,7 +40,7 @@
     "@types/hjson": "2.4.6",
     "@types/jest": "30.0.0",
     "@types/node": "24.19.1",
-    "@types/openui5": "1.146.0",
+    "@openui5/types": "1.146.0",
     "@types/yargs": "17.0.35",
     "@typescript-eslint/eslint-plugin": "8.71.1",
     "@typescript-eslint/parser": "8.71.1",
