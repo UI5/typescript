@@ -39,21 +39,21 @@
     "@eslint/js": "10.0.1",
     "@types/hjson": "2.4.6",
     "@types/jest": "30.0.0",
-    "@types/node": "24.19.1",
+    "@types/node": "24.19.5",
     "@openui5/types": "1.146.0",
     "@types/yargs": "17.0.35",
-    "@typescript-eslint/eslint-plugin": "8.71.1",
-    "@typescript-eslint/parser": "8.71.1",
-    "eslint": "10.12.0",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
+    "@typescript-eslint/parser": "8.75.0",
+    "eslint": "10.16.0",
     "jest": "30.5.2",
-    "npm-run-all2": "9.0.3",
-    "ts-jest": "29.4.14"
+    "npm-run-all2": "9.1.0",
+    "ts-jest": "29.4.15"
   },
   "dependencies": {
     "hjson": "3.2.2",
     "loglevel": "1.9.2",
     "typescript": "6.0.3",
-    "yargs": "18.2.0"
+    "yargs": "18.2.1"
   },
   "files": [
     "dist"
