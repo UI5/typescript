@@ -34,7 +34,7 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24.24.0
+          node-version: 26.15.0
           registry-url: https://registry.npmjs.org
           cache: "pnpm"
 
