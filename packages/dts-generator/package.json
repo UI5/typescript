@@ -38,7 +38,7 @@
   "devDependencies": {
     "@microsoft/api-extractor": "7.61.0",
     "@types/lodash": "4.17.28",
-    "@types/node": "22.20.8",
+    "@types/node": "26.6.12",
     "@types/sanitize-html": "2.16.2",
     "@types/urijs": "1.19.26",
     "copyfiles": "2.4.1",
