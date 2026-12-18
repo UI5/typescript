@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 5.0.0
+
+### Major Changes
+
+- [#682](https://github.com/UI5/typescript/pull/682) [`7601964`](https://github.com/UI5/typescript/commit/7601964a2bb23d3191e3a22b954d24145e15e8b2) Thanks [@akudev](https://github.com/akudev)! - Remove the dtslint check, which was only needed for publishing the types at DefinitelyTyped as `@types/openui5`.
+
+  BREAKING CHANGE: the `checkDtslint` API, the `CheckDtslintConfig` type and the `--checkDtslint` option of `runCheck` have been removed. The dependencies `@definitelytyped/dtslint`, `@definitelytyped/eslint-plugin` and `resolve` are no longer installed.
+
+### Patch Changes
+
+- [#682](https://github.com/UI5/typescript/pull/682) [`7601964`](https://github.com/UI5/typescript/commit/7601964a2bb23d3191e3a22b954d24145e15e8b2) Thanks [@akudev](https://github.com/akudev)! - Compile check: also discover `@openui5/types` and `@sapui5/types` (and the `@types/*` packages they depend on) as type dependencies, and resolve scoped package names given in `dependenciesTypePackagesForCheck`. Before, passing `@openui5/types` failed with "Cannot find type definition file".
+
 ## 4.0.6
 
 ### Patch Changes
