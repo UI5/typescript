@@ -48,11 +48,21 @@ jobs:
 
       - name: Determine versions to generate
         id: versions
+        env:
+          # Passed via env (never interpolated into the script) to prevent shell injection
+          INPUT_VERSIONS: ${{ inputs.versions }}
         run: |
-          if [ -n "${{ inputs.versions }}" ]; then
-            # Manual dispatch with explicit versions
-            echo "versions=${{ inputs.versions }}" >> "$GITHUB_OUTPUT"
-            echo "Manual versions: ${{ inputs.versions }}"
+          # Strip whitespace so "1.149.0, 1.148.0" is accepted as well
+          MANUAL_VERSIONS="${INPUT_VERSIONS//[[:space:]]/}"
+          if [ -n "$MANUAL_VERSIONS" ]; then
+            # Manual dispatch with explicit versions — validate strictly before use
+            ENTRY_RE='(@(open|sap)ui5/types@)?[0-9]+\.[0-9]+\.[0-9]+'
+            if [[ ! "$MANUAL_VERSIONS" =~ ^${ENTRY_RE}(,${ENTRY_RE})*$ ]]; then
+              echo "::error::Invalid 'versions' input. Expected comma-separated entries like 1.149.0 or @sapui5/types@1.149.0"
+              exit 1
+            fi
+            echo "versions=$MANUAL_VERSIONS" >> "$GITHUB_OUTPUT"
+            echo "Manual versions: $MANUAL_VERSIONS"
           else
             # Auto-detect: fetch LTS + latest versions from version overview APIs
             # Then find the latest patch of each that has a types package on npm
@@ -94,8 +104,10 @@ jobs:
       - name: Generate API docs
         id: generate
         working-directory: main/scripts/generate-api-docs
+        env:
+          VERSIONS: ${{ steps.versions.outputs.versions }}
         run: |
-          IFS=',' read -ra ENTRIES <<< "${{ steps.versions.outputs.versions }}"
+          IFS=',' read -ra ENTRIES <<< "$VERSIONS"
           GENERATED=""
 
           for ENTRY in "${ENTRIES[@]}"; do
@@ -159,8 +171,9 @@ jobs:
       - name: Remove outdated version docs
         if: ${{ !inputs.versions }}
         working-directory: gh-pages
+        env:
+          VERSIONS: ${{ steps.versions.outputs.versions }}
         run: |
-          VERSIONS="${{ steps.versions.outputs.versions }}"
           if [ -z "$VERSIONS" ]; then
             echo "No versions detected — skipping cleanup"
             exit 0
@@ -191,6 +204,8 @@ jobs:
 
       - name: Commit and push to gh-pages
         working-directory: gh-pages
+        env:
+          GENERATED: ${{ steps.generate.outputs.generated }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -198,7 +213,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            GENERATED="${{ steps.generate.outputs.generated }}"
             if [ -n "$GENERATED" ]; then
               git commit -m "docs: update TypeScript API reference: ${GENERATED}"
             else
