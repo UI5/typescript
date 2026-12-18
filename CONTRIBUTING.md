@@ -188,7 +188,7 @@ You can also trigger the workflow manually via **Actions → Release → Run wor
 
 #### npm authentication
 
-The workflow prefers npm OIDC trusted publishing (no token required). If OIDC isn't configured for a package, it falls back to `secrets.NPM_BOOTSTRAP_TOKEN`. The "Detect token usage" step in the workflow prints which path is active.
+The workflow publishes exclusively via npm OIDC trusted publishing; no npm token is stored in the repository. Each package must have this repository and the `release.yml` workflow configured as its trusted publisher on npmjs.com. A brand-new package therefore needs its first version published manually before the workflow can take over.
 
 #### Pre-releases / snapshots
 
