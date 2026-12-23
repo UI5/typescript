@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Class: Targets — OpenUI5 TypeScript API</title>
-<meta name="description" content="Class: Targets — OpenUI5 TypeScript API Reference (1.148.11)">
+<meta name="description" content="Class: Targets — OpenUI5 TypeScript API Reference (1.148.12)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://ui5.github.io/typescript/api/openui5/1.148/sap.f/sap/f/routing/Targets/classes/Targets.html">
 <meta property="og:title" content="Class: Targets — OpenUI5 TypeScript API">
-<meta property="og:description" content="Class: Targets — OpenUI5 TypeScript API Reference (1.148.11)">
+<meta property="og:description" content="Class: Targets — OpenUI5 TypeScript API Reference (1.148.12)">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ui5.github.io/typescript/api/openui5/1.148/sap.f/sap/f/routing/Targets/classes/Targets.html">
 <meta property="og:site_name" content="UI5 TypeScript API">
@@ -33,9 +33,9 @@ footer{margin-top:3em;padding-top:1em;border-top:1px solid #e1e4e8;font-size:0.8
 </head>
 <body>
 <nav><a href="../../../../../../index.html">OpenUI5 API</a> › <a href="../../../../../../sap.f/README.html">sap.f</a> › sap › f › routing › <a href="../../../../../../sap.f/sap/f/routing/Targets/README.html">Targets</a> › classes</nav>
-<p><a href="../../../../../../README.html"><strong>OpenUI5 TypeScript API (1.148.11)</strong></a></p>
+<p><a href="../../../../../../README.html"><strong>OpenUI5 TypeScript API (1.148.12)</strong></a></p>
 <hr>
-<p><a href="../../../../../../README.html">OpenUI5 TypeScript API (1.148.11)</a> / <a href="../../../../../README.html">sap.f</a> / <a href="../README.html">sap/f/routing/Targets</a> / Targets</p>
+<p><a href="../../../../../../README.html">OpenUI5 TypeScript API (1.148.12)</a> / <a href="../../../../../README.html">sap.f</a> / <a href="../README.html">sap/f/routing/Targets</a> / Targets</p>
 <h1>Class: Targets</h1>
 <pre class="sig"><span class="kw">import</span> Targets <span class="kw">from</span> <span class="str">"sap/f/routing/Targets"</span>;</pre>
 <p>Provides a convenient way for placing views into the correct containers of your app.</p>
@@ -80,6 +80,7 @@ to repeat this in every target.</p>
         }
     }
 }
+
 </code></pre>
 <p> Then the effective config that will be used looks like this:</p>
 <pre><code class="language-javascript">
@@ -95,6 +96,7 @@ to repeat this in every target.</p>
       ...
     }
 }
+
 </code></pre>
 <h6>config.async?</h6>
 <p><code>boolean</code></p>
@@ -136,6 +138,7 @@ in the view created by the parent (see parent documentation).</p>
         }
     }
 }
+
 </code></pre>
 <p>This creates two targets named &#39;welcome&#39; and &#39;goodbye&#39;. You can display both of them or one of them using
 the <code>{@link #display}</code> function.</p>
@@ -189,6 +192,7 @@ is taken. If you pass a direction into the display function, the <code>level</co
             }
         }
     }
+
 </code></pre>
 <p>Currently the &#39;userData&#39; target is displayed.
 	 -  If we navigate to &#39;startPage&#39; the navContainer will show a backwards navigation, since the <code>level</code>
@@ -223,6 +227,7 @@ or <code>usage</code> combined with <code>id</code>.</p>
         }
     }
 }
+
 </code></pre>
 <p>If you want to have a second instance of the welcome view you can assign the targets with different ids:</p>
 <pre><code class="language-javascript">
@@ -247,6 +252,7 @@ or <code>usage</code> combined with <code>id</code>.</p>
         }
     }
 }
+
 </code></pre>
 <h6>targets.anyName.parent?</h6>
 <p><code>string</code></p>
@@ -267,6 +273,7 @@ contains an <code>sap.m.App</code> control with the ID &#39;myApp&#39;</p>
 &lt;View xmlns=&quot;sap.m&quot;&gt;
     &lt;App id=&quot;myApp&quot;/&gt;
 &lt;/View&gt;
+
 </code></pre>
 <p> an xml view called &#39;Detail&#39;</p>
 <pre><code class="language-javascript">
@@ -282,6 +289,7 @@ contains an <code>sap.m.App</code> control with the ID &#39;myApp&#39;</p>
         &lt;/items&gt;
     &lt;/IconTabBar&gt;
 &lt;/View&gt;
+
 </code></pre>
 <p> and a view called &#39;SecondTabContent&#39;, this one contains our content we want to have lazy loaded. Now
 we need to create our <code>Targets</code> instance with a config matching our app:</p>
@@ -315,6 +323,7 @@ we need to create our <code>Targets</code> instance with a config matching our a
             }
         }
     });
+
 </code></pre>
 <p>Now, if we call <code>oTargets.display(&quot;secondTabContent&quot;)</code>, 2 views will be created: Detail and SecondTabContent.
 The &#39;Detail&#39; view will be put into the pages aggregation of the App. And afterwards the &#39;SecondTabContent&#39;
@@ -404,6 +413,6 @@ used by this class</p>
 <p><a href="../../../../../../sap.ui.core/sap/ui/base/Metadata/classes/Metadata.html"><code>Metadata</code></a></p>
 <p>Metadata object describing this class</p>
 
-<footer>Generated from <code>@openui5/types@1.148.11</code> using TypeDoc. <a href="https://ui5.github.io/typescript/api/openui5/1.148/">Back to index</a>.</footer>
+<footer>Generated from <code>@openui5/types@1.148.12</code> using TypeDoc. <a href="https://ui5.github.io/typescript/api/openui5/1.148/">Back to index</a>.</footer>
 </body>
 </html>
