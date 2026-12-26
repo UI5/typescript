@@ -23,9 +23,9 @@
     "eslint": "10.17.0",
     "globals": "17.15.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0",
+    "typescript-eslint": "8.76.0",
     "ui5-middleware-livereload": "3.4.0",
     "ui5-middleware-simpleproxy": "3.9.0",
-    "ui5-tooling-transpile": "3.14.1"
+    "ui5-tooling-transpile": "3.14.2"
   }
 }

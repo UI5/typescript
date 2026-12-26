@@ -23,20 +23,20 @@
   ],
   "dependencies": {
     "@ui5/logger": "4.0.3",
-    "argparse": "3.0.4",
+    "argparse": "3.0.5",
     "es-main": "1.4.0",
     "fs-extra": "11.4.1",
     "lodash": "4.18.1",
     "lodash.combinations": "18.11.1",
     "node-fetch": "3.3.2",
     "prettier": "3.8.3",
-    "sanitize-html": "2.18.2",
+    "sanitize-html": "2.19.0",
     "semver": "7.8.6",
     "strip-json-comments": "5.1.0",
     "typescript": "6.0.3"
   },
   "devDependencies": {
-    "@microsoft/api-extractor": "7.61.0",
+    "@microsoft/api-extractor": "7.61.1",
     "@types/lodash": "4.17.28",
     "@types/node": "22.20.8",
     "@types/sanitize-html": "2.16.2",
